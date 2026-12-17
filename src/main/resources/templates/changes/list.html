@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Журнал изменений</title><link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body><main class="container">
+  <header class="topbar"><div><p class="eyebrow">JMS · журнал аудита</p><h1>Изменения каталога</h1></div><a class="button" th:href="@{/books}">К каталогу</a></header>
+  <section class="panel">
+    <p class="muted">Записи создаются JMS-подписчиком после обработки события из topic.</p>
+    <div class="table-wrap" th:if="${!entries.isEmpty()}"><table><thead><tr><th>Время</th><th>Операция</th><th>Сущность</th><th>Суть</th><th>Изменения (JSON)</th></tr></thead><tbody>
+      <tr th:each="entry : ${entries}"><td th:text="${entry.recordedAt}"></td><td><span class="event-badge" th:text="${entry.eventType}"></span></td><td th:text="${entry.entityType + '#' + entry.entityId}"></td><td th:text="${entry.summary}"></td><td><code th:text="${entry.changesJson}"></code></td></tr>
+    </tbody></table></div>
+    <div class="empty" th:if="${entries.isEmpty()}"><h3>Пока нет записей</h3><p>Создайте, измените или удалите книгу.</p></div>
+  </section>
+</main></body></html>
