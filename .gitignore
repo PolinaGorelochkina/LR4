@@ -1,6 +1,7 @@
 target/
-data/
+/data/
 .idea/
 .vscode/
 *.iml
 .env
+
